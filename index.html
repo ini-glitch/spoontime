@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="ko"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;혜택 받기&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;padding:24px;line-height:1.4}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card{max-width:520px;margin:0 auto;border:1px solid #eee;border-radius:16px;padding:20px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button,a.btn{display:block;width:100%;padding:14px 16px;border-radius:12px;border:0;text-align:center;font-size:16px;text-decoration:none}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.primary{background:#111;color:#fff;margin-top:12px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.secondary{background:#f3f4f6;color:#111;margin-top:10px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hint{font-size:13px;color:#666;margin-top:12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;링크 전용 할인 혜택&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;할인 적용을 위해 &lt;b&gt;네이버 앱에서 열기&lt;/b&gt;를 권장합니다.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="primary" id="openNaver"&gt;네이버 앱으로 혜택 받기&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="btn secondary" id="openWeb" href="#"&gt;웹으로 열기(안될 수 있음)&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="hint"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>* iOS/Safari 또는 외부 앱(슬랙/인스타 등)에서는 웹으로 바로 열 때 오류가 날 수 있어요.&lt;br/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>* 버튼 클릭 후 반응이 없다면 네이버 앱 설치 여부를 확인해주세요.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const PRODUCT_URL = "https://smartstore.naver.com/doddl/products/12115934090?nt_source=st&amp;nt_medium=paid_app&amp;nt_detail=recipebanner_bottom";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// iOS: 네이버 앱 인앱브라우저</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const IOS_DEEPLINK = "naversearchapp://inappbrowser?url=" + encodeURIComponent(PRODUCT_URL);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Android: 네이버 앱 intent</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ANDROID_INTENT =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"intent://smartstore.naver.com/doddl/products/12115934090" +</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"#Intent;scheme=https;package=com.nhn.android.search;end";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ua = navigator.userAgent || "";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const isIOS = /iPhone|iPad|iPod/i.test(ua);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const isAndroid = /Android/i.test(ua);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("openWeb").href = PRODUCT_URL;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function openApp() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (isIOS) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>window.location.href = IOS_DEEPLINK;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else if (isAndroid) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>window.location.href = ANDROID_INTENT;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>window.location.href = PRODUCT_URL; // PC 등</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 버튼 클릭 시 실행</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("openNaver").addEventListener("click", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>openApp();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 아주 약한 fallback: 1.5초 후에도 페이지에 남아있으면 웹 링크 안내</p>
+<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 사용자가 여전히 여기 있다면(딥링크 실패 가능) 웹 링크를 다시 노출</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// (실제론 별도 안내 페이지/앱스토어 링크도 추가 가능)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>alert("네이버 앱이 열리지 않으면, 네이버 앱 설치 후 다시 시도해주세요.");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}, 1500);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// (선택) 자동 리다이렉트: 원하면 주석 해제</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// openApp();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
